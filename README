@@ -1,0 +1,83 @@
+/********************************************
+* Comp 15 - Fall 2019
+* Project 2
+* Elizabeth Kenneally
+* 12/5/2019
+* 
+* README
+*********************************************/
+
+Compile/run:
+     - Compile using
+            make gerp 
+            make
+     - run executable with
+            ./gerp [directory] [output_file.txt]
+
+
+Program Purpose:
+
+This program indexes all words in all files in a given directory and 
+allows the user to search for appearances of certain words.
+
+
+Acknowledgements: 
+
+Worked all by myself!
+
+
+Files: 
+
+Hash.h- Declares the HashTable data structure and functions. 
+
+Hash.cpp- Implements these functions, including functions to search and  
+    insert files. 
+
+LinkedList.h- Declares the LinkedList class.
+
+LinkedList.cpp- Implements LinkedList class, including functions to return
+    private data members, insert list, and delete list. 
+
+Main.cpp- Runs full program.
+
+
+Data Structures:
+
+    For this project I created a hash table of linked lists. Each
+    word recieves an index through a hashing function and is inserted
+    into the hash table at that index. However, to avoid lengthy 
+    linked lists, I used a mixture of chaining and open addressing. 
+    Each index has a unique word (made case insensitive for space and 
+    ease of searching), and then the linked list at each index contains
+    nodes for each file and also a vector of the lines where the word 
+    appears in each node. I found this to be a fast and efficient structure.
+    The only slow aspect can be searching for case sensitive words, because
+    the program has to go open files and parse lines to see which instances
+    of the stored (insensitive) word match the case-sensitive search. The 
+    worst case I found was searching "gutenberg" in the case sensitive search.
+    The program had to go check thousands of instances of the word, and they
+    all were not a match because the word is always capitalized. It took about 
+    three seconds to complete this. 
+
+
+Testing:
+
+    For testing, at first I used the print function I created in the hash
+    table class. That allowed me to visualize if the words were being stored
+    and if the indexing was working properly. After that, I tested my program
+    using input files I created in my own directory. I tried files where the
+    same word is repeated many times in a line to check that it doesn't print
+    twice, I used files where the word was surrounded by characters, and files
+    where the word doesn't exist. One small thing I could not fix without 
+    changing my data structure was when printing a line where a word appears
+    multiple times in different cases. For example, when it says "life" and
+    then "Life" and the user searches "@i life", the reference implementation
+    prints that line twice because the words are stored separately. However,
+    mine only prints once because they are considered the same word in the
+    case insensitive search. On Piazza, a TA said that this will not be 
+    penalized because the spec was unclear. I also tested for memory leaks
+    when switching. 
+
+
+This class has been great thank you all so much!!!
+

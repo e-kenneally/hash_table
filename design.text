@@ -1,0 +1,55 @@
+/********************************************
+* Comp 15 - Fall 2019
+* Project 2
+* Elizabeth Kenneally
+* 11/18/2019
+* 
+* Design.txt
+*********************************************/
+
+
+Data structures:
+	I will be using a hash table to index my files. Each word
+	will go through a hash function to recieve an integer value and 
+	will be compressed into an index in a large array of linked lists. 
+	Each slot in the array (word) will have an instance of a node struct.
+	I will use a combination of chaining and open addressing, where
+	I ensure that each word has its own slot but different instances
+	of the same word are all stored together in a linked list. This
+	will allow for very fast access and prevent me having to traverse
+	the linked list to search for the correct element in the event 
+	of collisions.
+
+Classes:
+	I will write a linked list class to implement the list of files
+	that each word appears in. Each node will contain one file, and 
+	then it will contain the line number(s) as well. It will have public 
+	functions to add nodes to the end, and to search and print the 
+	contents of every node (for printing the instances of a word). 
+
+	I will also have a hash table class. This class will have private
+	members of the number of elements indexed so far and the number
+	of buckets in the table. There will be public functions to expand  
+	and insert. Insert will go to the appropriate slot, and if it's full
+	and the strings stored don't match, it will skip to the next
+	available slot until either the inserted string is matched and 
+	added to a linked list or placed into the array at the first slot.
+	At the beginning of each insertion the function will check that 
+	the load factor is below 0.75. The function to create the hash 
+	index for the element will be public as well to allow for searching.
+
+	The main file will set up the hash table and call insert on every
+	word in every file from the FSTree class. Each query will then 
+	be hashed and the search function will be called. It will have 
+	an instance of the FSTree and of the hash table class. 
+
+Space / Runtime:
+	This program will take up a fair amount of space with the array,
+	since it will be quite large in the larger directories. However,
+	the runtime using the combined chaining and open addressing method
+	will decrease space because there will not be as many pointers- 
+	only when absolutely necessary. Matias said in class that the runtime
+	of open addressing is constant time, and combined with the potential for 
+	long linked lists for popular words, the runtime will be greater than
+	constant time but much less than linear.
+
